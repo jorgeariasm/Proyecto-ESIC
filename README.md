@@ -1,66 +1,95 @@
 
-# Modelado predictivo del riesgo en seguros de automóvil
+# Big Data Analytics aplicado al sector asegurador
 
-Proyecto desarrollado en el marco del programa especializado en Big Data Analytics de ESIC (2021), orientado a la aplicación de técnicas de Machine Learning en el sector asegurador.
+Diseño de una solución de Big Data y analítica predictiva orientada a la evaluación del riesgo de siniestralidad y la personalización de seguros de automóvil.
+
+Proyecto final desarrollado en equipo en el marco del programa especializado en Big Data Analytics de ESIC (2021), tomando como caso de negocio la aseguradora Verti.
 
 ## 1. Contexto y objetivo
 
-El proyecto parte de un caso de negocio centrado en la aseguradora Verti, cuyo objetivo es aumentar la captación de clientes de seguros de automóvil mediante una propuesta de contratación personalizada.
+El proyecto plantea una estrategia de captación de clientes basada en el análisis del comportamiento de los conductores y la estimación de su riesgo de accidente.
 
-La solución planteada consiste en analizar el comportamiento de los conductores y estimar su riesgo de accidente, con el fin de ofrecer condiciones de contratación más favorables a aquellos con perfiles de menor riesgo.
+El objetivo es diseñar una solución que permita personalizar las condiciones de contratación de seguros de automóvil mediante la incorporación progresiva de diferentes fuentes de datos y técnicas de Machine Learning.
 
-## 2. Propuesta de solución
+## 2. Planteamiento del proyecto
 
-Se plantea el desarrollo de un modelo predictivo que permita apoyar la evaluación del riesgo asociado al perfil de conducción.
+La solución se estructura en cinco fases:
 
-La propuesta busca facilitar:
+1. Desarrollo de un MVP basado en el análisis predictivo de datos de siniestralidad.
+2. Enriquecimiento del modelo mediante fuentes de datos externas.
+3. Diseño de una aplicación móvil para la recopilación de datos.
+4. Incorporación y procesamiento batch de los datos capturados.
+5. Monitorización y procesamiento de datos de conducción en tiempo real.
 
-- La identificación de diferentes perfiles de riesgo.
-- La personalización de las condiciones de contratación.
-- La segmentación de clientes potenciales.
-- La toma de decisiones basada en datos.
+La primera fase se aborda mediante una prueba de concepto analítica, mientras que las restantes forman parte del diseño y planificación de la solución.
 
-## 3. Metodología
+## 3. Datos y modelado predictivo
 
-El proceso de análisis y modelado se desarrolla mediante KNIME Analytics Platform, utilizando un entorno visual basado en flujos de trabajo.
+Para la prueba de concepto se utiliza un conjunto de datos de seguros de automóvil con 9.134 registros y 26 variables originales.
 
-El planteamiento del proyecto comprende:
+El proceso analítico comprende:
 
-1. Recopilación y preparación de los datos.
-2. Análisis de las variables relacionadas con el riesgo.
-3. Desarrollo de modelos predictivos.
-4. Evaluación de los resultados.
-5. Interpretación de los resultados desde la perspectiva de negocio.
+- Análisis y transformación de datos en R.
+- Codificación de variables categóricas.
+- Normalización de variables.
+- Partición estratificada en conjuntos de entrenamiento y test (70/30).
+- Experimentación con Decision Tree y XGBoost.
+- Evaluación mediante matrices de confusión.
 
-## 4. Modelado predictivo
-
-El flujo de trabajo integra las diferentes fases de tratamiento de datos, modelado y evaluación dentro de KNIME.
+El modelado se desarrolla mediante KNIME Analytics Platform.
 
 ![Flujo de modelado predictivo en KNIME](https://user-images.githubusercontent.com/79086731/136378158-9ba8e279-facc-4f80-bf7d-9ea45c07539f.png)
 
-La evaluación de los modelos incorpora matrices de confusión para analizar el rendimiento de las predicciones.
+![Matrices de confusión](https://user-images.githubusercontent.com/79086731/136377777-79a5a51b-ea29-4c16-a262-922592671d19.png)
 
-![Matrices de confusión de los modelos](https://user-images.githubusercontent.com/79086731/136377777-79a5a51b-ea29-4c16-a262-922592671d19.png)
+Los resultados tienen carácter exploratorio. Su utilización en un entorno real requeriría una revisión de las variables predictoras, posibles fugas de información y una validación adicional de la capacidad de generalización.
 
-## 5. Tecnologías y técnicas utilizadas
+## 4. Arquitectura Big Data
 
-| Área | Tecnología o técnica |
+Como parte del proyecto, se diseña una propuesta de arquitectura escalable basada en Microsoft Azure, contemplando:
+
+- Ingesta de datos estructurados y no estructurados.
+- Procesamiento batch y streaming.
+- Almacenamiento y transformación de grandes volúmenes de datos.
+- Incorporación de información procedente de dispositivos IoT.
+- Modelado predictivo y reporting.
+
+Entre los servicios analizados para el diseño de la arquitectura destacan Azure Data Factory, Azure Event Hubs, Azure IoT Hub, Azure Data Explorer, Azure Synapse Analytics y Azure Databricks.
+
+## 5. Gobierno del dato y gestión del proyecto
+
+El proyecto contempla aspectos transversales necesarios para el desarrollo de una solución empresarial:
+
+- Gobierno y calidad del dato.
+- Protección de datos y privacidad.
+- Definición de perfiles y responsabilidades.
+- Planificación mediante metodología Scrum.
+- Evaluación y control de los modelos.
+- Estimación de costes, rentabilidad y oportunidades de negocio.
+
+## 6. Tecnologías y herramientas
+
+| Área | Tecnologías y técnicas |
 |---|---|
-| Entorno de desarrollo | KNIME Analytics Platform |
-| Tratamiento de datos | ETL y análisis exploratorio |
-| Machine Learning | Modelado predictivo y clasificación |
-| Evaluación de modelos | Matrices de confusión |
-| Área de aplicación | Analítica de riesgos y seguros |
+| Tratamiento de datos | R, Google Colab |
+| Modelado predictivo | KNIME, Decision Tree, XGBoost |
+| Evaluación | Matrices de confusión |
+| Arquitectura cloud propuesta | Microsoft Azure |
+| Business Intelligence propuesto | Power BI |
+| Gestión de proyectos | Scrum |
+| Áreas complementarias | Data Governance, IoT, Big Data |
 
-## 6. Documentación del proyecto
+## 7. Documentación del proyecto
 
-El repositorio incluye los conjuntos de datos, el flujo de trabajo desarrollado en KNIME y la documentación del caso de negocio.
-
-- [Memoria del proyecto](Proyecto%20Verti.pdf)
+- [Memoria completa del proyecto](Proyecto%20Verti.pdf)
 - [Workflow de KNIME](KNIME_Verti.knwf)
+- [Dataset de seguros de automóvil](Auto_Insurance_Claims_Sample.csv)
 
-## 7. Conclusiones
+La memoria recoge el planteamiento de negocio, la metodología, el diseño tecnológico, el modelado predictivo y el estudio de viabilidad económica.
 
-El proyecto explora la aplicación del Machine Learning a la evaluación del riesgo en seguros de automóvil, planteando una estrategia de personalización de las condiciones de contratación basada en el análisis de datos.
+## 8. Conclusiones
 
-Este caso permite abordar conjuntamente el desarrollo de modelos predictivos y su aplicación a una necesidad concreta de negocio.
+El proyecto aborda el diseño de una solución de Big Data desde una perspectiva integral, combinando analítica predictiva, arquitectura tecnológica, gobierno del dato y estrategia de negocio.
+
+La prueba de concepto permite explorar la aplicación de técnicas de Machine Learning al sector asegurador y establecer las bases para una propuesta de evolución hacia una solución escalable.
+
